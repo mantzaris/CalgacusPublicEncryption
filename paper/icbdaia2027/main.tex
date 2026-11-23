@@ -6,106 +6,114 @@
 \usepackage[varvw]{newtxmath}
 \usepackage{graphicx,array}
 \usepackage{url}
-\usepackage[hidelinks,pdfauthor={Alexander V. Mantzaris and James H. Korris},pdfcreator={},pdfproducer={},pdftitle={Finite-Packet Limits and Public Recognition in LLM-Based Encrypted Text Transport},pdfsubject={},pdfkeywords={}]{hyperref}
+\usepackage[hidelinks,pdfauthor={},pdfcreator={},pdfproducer={},pdftitle={Finite-Packet Limits and Public Recognition in LLM-Based Encrypted Text Transport},pdfsubject={},pdfkeywords={}]{hyperref}
 \pdfinfoomitdate=1
 \pdftrailerid{}
 
 \begin{document}
 \title{Finite-Packet Limits and Public Recognition in LLM-Based Encrypted Text Transport}
 \titlerunning{Finite-Packet Limits in Encrypted Text Transport}
-\author{Alexander V. Mantzaris\inst{1}\orcidID{0000-0002-0026-5725}\thanks{Corresponding author.} \and James H. Korris\inst{2}}
-\authorrunning{A. V. Mantzaris and J. H. Korris}
-\institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences,\\
-University of Central Florida, 4000 University Blvd, Orlando, FL 32816, USA\\
-\email{alexander.mantzaris@ucf.edu}
-\and Creative Technologies Inc.\\
-\email{james.korris@cretecinc.com}}
+% Author details retained for later use. To restore them, uncomment this block
+% and remove the three empty declarations below it.
+% \author{Alexander V. Mantzaris\inst{1}\orcidID{0000-0002-0026-5725}\thanks{Corresponding author.} \and James H. Korris\inst{2}}
+% \authorrunning{A. V. Mantzaris and J. H. Korris}
+% \institute{Dr. Yvette Kanouff School of Data, Mathematical, and Statistical Sciences,\\
+% University of Central Florida, 4000 University Blvd, Orlando, FL 32816, USA\\
+% \email{alexander.mantzaris@ucf.edu}
+% \and Creative Technologies Inc.\\
+% \email{james.korris@cretecinc.com}}
+% \hypersetup{pdfauthor={Alexander V. Mantzaris and James H. Korris}}
+\author{}
+\authorrunning{}
+\institute{}
 \maketitle
-\begin{abstract}Encrypting a payload before embedding it in language-model text separates content confidentiality from recognition of communication. We study this separation under an actual UTF-8 transport contract using one frozen quantized model, a common admissible token support, and public rank and arithmetic comparators. An independent reconstruction of retained arithmetic failures identifies low-information trajectories rather than an incorrect inverse. Extending one carrier ceiling preserves earlier trajectories but leaves all four fresh 128-byte arithmetic attempts incomplete. A six-context prospective study then pairs probability-weighted controls that share a sampling trajectory but use different stopping rules. Four of six encrypted messages recover exactly, while three of six controls stopped at packet completion are delivered. Matching the stopping rule removes the completion-boundary distinction on those controls, but canonical packet replay rejects all three. A separately selected historical prefix passes the public format, illustrating that acceptance is not authentication. These small, separate cohorts support a bounded empirical account of capacity, stopping and finite-packet conformance. They do not establish concealment against human traffic, population detector performance, or a new cryptographic construction.
+\begin{abstract}Encryption protects a message's contents, but an observer may still recognize that hidden data are being sent. We study both delivery and recognition by carrying encrypted bytes in language-model-generated text. In the first study, two rank-based methods each recovered all 16 test messages. Arithmetic coding recovered four of six messages in the final study. A step-by-step reconstruction of earlier failures shows that some passages add too little information to complete the encrypted packet within the available space. Increasing that space completes one earlier small packet, while all four fresh 128-byte attempts remain incomplete. That final study also compares unencrypted texts generated along the same sampling path but stopped at different points. Three comparison texts end as soon as enough bits are available, yet none reproduces the encoder's output when those bits are encoded again. An earlier, separately selected text prefix passes this check, showing why a valid format does not prove that a message was encrypted. These results clarify how text conversion, available capacity and stopping decisions affect practical message delivery. They also show how to distinguish public format checks from private decryption. The evidence comes from small studies with one fixed model; it does not establish concealment in human communication or general detection accuracy.
 \keywords{Linguistic Steganography \and Public-Key Encryption \and Arithmetic Coding \and Text Transport \and Traffic Recognition.}
 \end{abstract}
 
 
 \section{Introduction}
 \label{sec:intro}
-Encryption can conceal content while leaving communication recognizable. Linguistic steganography embeds information in generated text. Public algorithms, models and contexts let observers reconstruct candidate ciphertext without plaintext; recognition depends on constraints rarely satisfied by a specified comparison distribution.
+Linguistic steganography carries hidden information inside text. For encrypted messages, the recipient must recover the original payload from the text that actually arrives. An observer may still notice that the text carries data, even while the payload remains secret. Delivery, confidentiality and recognition therefore need separate evaluation.
 
-Finite messages expose distinct constraints. Rank mapping consumes fixed bits but may select improbable tokens. Arithmetic mapping favors probable tokens, yet nearly deterministic continuations resolve few bits. Finite-packet conventions can reject completed paths, and stopping rules can distinguish identical next-token samplers.
+A language model predicts the next token, such as a word or word fragment. An encoder chooses among these tokens to carry bits. We compare rank mapping, which uses a token's position in a ranked list, with arithmetic mapping, which assigns choices according to their predicted probabilities. Both must carry a complete encrypted packet through conversion to text and back. The point where generation stops is also visible to an observer.
 
-We compare rank and arithmetic transport of HPKE-encrypted payloads under a common UTF-8 contract. The contribution combines retained text-boundary failures, independent arithmetic reconstruction, an unchanged-prefix ceiling extension and paired stopping controls separating completion from canonical replay. This bounded empirical decomposition establishes neither a new cryptographic construction nor general concealment.
+Our experiments show exact recovery for our two bounded rank mappings, explain why some arithmetic packets run out of space, and identify which public checks distinguish encrypted carriers from specified comparison texts. The contribution is a practical evaluation using established encryption and coding methods. It counts failed attempts and separates having enough bits, ending at the expected point, and following the encoder's complete output rules.
 
 \section{Background and Related Work}
 \label{sec:related}
-Public extraction can coexist with secure steganography under channel and ciphertext-distribution assumptions~\cite{vonahn2004public}; that theorem does not transfer to HPKE serialization or model-generated text. HPKE provides confidentiality, not concealment or Base-mode sender authentication~\cite{rfc9180}. Anyone can encrypt to the public key. Only our private receiver authenticates before returning payload bytes.
+Public extraction of encrypted bytes can be compatible with secure steganography under suitable assumptions~\cite{vonahn2004public}. Those guarantees do not automatically apply to our generated text. We use Hybrid Public Key Encryption (HPKE) to protect the payload~\cite{rfc9180}. Anyone can encrypt to the public key; Base mode does not identify the sender. Our receiver verifies the authentication tag before releasing payload bytes.
 
-Calgacus transfers conditional token ranks between contexts~\cite{norelli2026calgacus}, without necessarily preserving probabilities for high-entropy inputs. Our Base64-ciphertext adaptation uses a different model build, explicit ties, cache handling and strict serialization. Our bounded rank profiles and headers are separate methods.
+Calgacus transfers token ranks between contexts~\cite{norelli2026calgacus}. Matching ranks need not match probabilities, especially for unpredictable inputs such as encrypted data. Our adaptation uses Base64 ciphertext, a different model build, fixed tie ordering, cache handling and strict text conversion. The bounded rank methods below are separate designs.
 
-Ziegler et al. map bits into language-model output through reversed arithmetic coding~\cite{ziegler2019neural}. Our independently implemented adapter uses a restricted text-consistent alphabet and explicit midpoint termination; no inspected unlicensed upstream code is copied. Meteor addresses variable entropy using synchronized secret pseudorandom state~\cite{kaptchuk2021meteor}; it is an analytical comparison, not a tested baseline. Public seeds do not inherit its security claims. Yan and Murawaki address retokenization inconsistency through full-prefix verification~\cite{yan2025tokenization}. Our candidate rule follows that principle; its bounded scan and alphabet size are engineering choices.
+Ziegler et al. use arithmetic coding to turn bits into language-model output~\cite{ziegler2019neural}. We implement that idea independently with restricted token choices and an explicit ending rule; no unlicensed upstream code is copied. Meteor handles changing model predictability using shared secret pseudorandom state~\cite{kaptchuk2021meteor}. We discuss it without testing it or transferring its security claims to public seeds. Yan and Murawaki check that generated tokens survive conversion to text and back~\cite{yan2025tokenization}. Our token-selection rule follows that principle.
 
-\section{Transport and Observer Contract}
+\section{From Encrypted Bytes to Recoverable Text}
 \label{sec:contract}
-\subsection{Inputs, Encryption and Text Consistency}
-Public inputs are the recipient key, exact context, model/tokenizer identities, numerical settings, token ordering, codec, framing and any agreed size class. Authentic key distribution is assumed. The private key and fresh encryption randomness are secret; no secret prompt protects content. Experimental keys are test fixtures.
+\subsection{Shared Information and Text Recovery}
+All parties know the recipient's public key, prompt, model, tokenizer, numerical settings, token ordering, encoding rules and any size class. We assume correct public-key distribution. The private key and fresh encryption randomness protect content; the prompt is public. Experiment keys are test fixtures.
 
-The receiver starts from bounded UTF-8, an external boundary, public configuration and its private key (Fig.~\ref{fig:protocol}), without sender IDs, ranks, envelope, expected hash or cached state. Independent reception starts from saved text; hashes are compared afterward. It checks process isolation, not independent transmission or application replay acceptance.
+The receiver gets UTF-8 text, its boundary, shared settings and a private key (Fig.~\ref{fig:protocol}), without sender tokens, ranks, encrypted bytes, expected hash or saved model state. Separate receivers read saved text; recovered hashes are checked afterward. This verifies reconstruction in a fresh process, not another transmission or application replay protection.
 
 \begin{figure}[!t]
 \centering\includegraphics[width=\textwidth]{figures/figure1_protocol.pdf}
-\caption{The actual-text contract. Public checks reconstruct candidate encrypted bytes from UTF-8 and public configuration; only the private receiver opens HPKE. No sender diagnostic state crosses the boundary. Scripted schematic, not a measurement.}
+\caption{The observer and receiver both extract candidate encrypted bytes from transmitted text and shared settings. Only the receiver can open them. This is an explanatory diagram, not a measurement.}
 \label{fig:protocol}
 \end{figure}
 
-The suite is Base-mode DHKEM(X25519, HKDF-SHA256), HKDF-SHA256 and ChaCha20-Poly1305 (pyhpke 0.6.5, cryptography 46.0.7). A fresh 16-byte identifier and four-byte big-endian length precede the unpadded payload. Encapsulation (32 bytes) and tag (16) give $n+68$ envelope bytes: 100/196 for 32/128 useful bytes. Domain-separated HPKE information binds canonical JSON profile/context; associated data bind its SHA-256 digest. Changed profiles require fresh encryption; historical diagnostics retain original bindings. Allocation is bounded and inner lengths validated after authentication.
+Each encrypted packet adds 68 bytes to its payload: a 32-byte payload needs 100 packet bytes, and 128 bytes need 196. The overhead comprises a fresh 16-byte identifier, four-byte big-endian length, 32-byte key encapsulation and 16-byte authentication tag, without padding. Our HPKE Base-mode suite uses DHKEM(X25519, HKDF-SHA256), HKDF-SHA256 and ChaCha20-Poly1305, via pyhpke 0.6.5 and cryptography 46.0.7. The settings and prompt are recorded in canonical JSON and bound through domain-separated HPKE information; associated data bind their SHA-256 digest. New settings require fresh encryption; historical checks retain the original binding. Allocation is bounded, and inner lengths are checked after authentication.
 
-Let $T$ tokenize bytes and $D$ detokenize IDs. We scan at most 128 candidates by descending float32 logits, breaking ties by ascending token ID. Excluding special/control and empty-emission tokens, admit $v$ after carrier prefix $x$ only when $D(xv)$ is strict UTF-8 and
+Text conversion must preserve token choices. Let $T$ convert bytes to token IDs and $D$ convert IDs to text. A candidate token $v$ after sequence $x$ is usable if the whole text is valid UTF-8 and converts back to the same IDs:
 \begin{equation}
 T(D(xv))=xv.\label{eq:canonical}
 \end{equation}
-Use the first 16 admitted candidates; fewer cause failure without widening the scan. Verification uses the entire prefix; context is not prepended to transmitted text. Identical logits, ordering and tokenizer behavior yield matching candidates. This conditional invariant guarantees neither backend portability nor concealment.
+We scan up to 128 candidates from highest model score (float32 logit) to lowest, breaking ties by ascending ID. We exclude special, control and empty-output tokens and use the first 16 that pass. Fewer than 16 stops the attempt. The public prompt is supplied separately. Matching numerical and tokenizer behavior reproduces the choices; different backends may differ.
 
+\subsection{Two Ways to Place Bits in Text}
+Rank mapping sends four bits per token, with each byte's higher four bits first. Length-framed mapping (L) first sends a four-byte big-endian packet length. Allowed lengths of 68--196 bytes make its first three bytes zero, creating a predictable six-token opening. Length-inferred mapping (F) removes this header and derives the byte length from half an even, bounded token count. Later comparisons also fix the size class. F saves eight tokens, requires a message boundary and reveals length.
 
+Arithmetic mapping (R) gives likely tokens more space within a numerical interval. We use inclusive 32-bit intervals, most-significant-bit-first input, and lower-, upper- and middle-half renormalization. For normalized candidate probabilities $p_i$, integer frequencies total 65,536: each gets $1+\lfloor65520p_i\rfloor$, with remaining units assigned by largest fractional remainder and candidate-index ties. Zero-width intervals are rejected. \emph{Stable bits} are leading bits already fixed by the remaining interval. Pending underflow bits still await a later decision.
 
-\subsection{Rank and Finite Arithmetic Mapping}
-Length-framed rank mapping (L) emits high-nibble-first symbols for a four-byte big-endian envelope length followed by its bytes. Lengths 68--196 make the first three header bytes zero, producing a predictable six-token path. Length-inferred rank mapping (F) omits the header, inferring bytes from half an even, bounded token count; later comparisons enforce fixed size classes. It saves eight tokens but requires the external boundary and reveals length.
+A public suffix $1,0,0,\ldots$ selects the midpoint of the packet's binary-prefix interval. Generation stops as soon as enough stable bits recover the packet. The decoder checks completeness, candidate validity, token limits, absence of trailing tokens and any excess bits against that suffix. It then re-encodes the recovered bytes, requiring identical tokens and stopping. This \emph{canonical replay} reuses tables reconstructed from the received text without another model pass. It checks midpoint constraints that excess-bit checking can miss. The extended limit is 1,984 carrier tokens within the unchanged 2,048-token window. Incomplete attempts deliver no text.
 
-Arithmetic mapping (R) partitions 32-bit inclusive intervals proportionally to candidate probabilities, with most-significant-bit-first input and lower-, upper- and middle-half renormalization. For normalized admissible probabilities $p_i$, frequencies sum to 65,536: each receives $1+\lfloor65520p_i\rfloor$, with remaining units assigned by largest fractional remainder and candidate-index ties. Zero-width intervals are rejected. \emph{Stable bits} are unambiguous leading bits for every point remaining in the interval; pending underflow bits are not yet recoverable.
+\subsection{What an Observer Can Check}
+The observer checks text validity, unchanged tokenization, allowed token choices, packet completion, stopping position, excess bits and replay. A check needing unavailable bytes is marked unavailable. These checks define full-format acceptance, which excludes authentication and the separate key-encapsulation (KEM) check. This check reads the first 32 candidate bytes as a little-endian integer $u$ and tests $u<2^{255}-19$. Honest X25519 output satisfies this representation rule~\cite{rfc7748}, but passing it establishes neither full key validity nor authentication.
 
-The public suffix $1,0,0,\ldots$ selects the packet-prefix midpoint. Generation stops at the first token releasing the target stable-bit count. Decoding rejects incomplete targets, invalid candidates, excessive counts and trailing tokens, and checks excess bits against the suffix. \emph{Canonical replay} re-encodes recovered bytes using that midpoint and reconstructed integer tables, requiring identical symbols and stopping. It needs no additional model pass. Local filler can pass while midpoint-relevant bits remain in the precision window; replay checks those too. This adapter-specific policy has a 1,984-token extended ceiling within the unchanged 2,048-token window. Incomplete packets abort without delivery.
-
-\subsection{Public Predicates and Scores}
-The observer checks UTF-8, canonical retokenization, support membership, target completion, exact first-completion end, local filler and replay. Missing stable bytes make downstream predicates unavailable, not individually false. Complete format excludes KEM and authentication. Separately, a KEM predicate checks whether the first 32 candidate envelope bytes, interpreted little-endian as $u$, satisfy $u<2^{255}-19$. This necessary honest-output X25519 representation condition~\cite{rfc7748} is neither full key validity nor tag verification.
-
-Mean canonical-token surprisal is
+Mean \emph{surprisal} measures how unexpected the received tokens are:
 \begin{equation}
 S(y)=-\frac{1}{|T(y)|}\sum_t\log_2P(T(y)_t\mid c,T(y)_{<t}).\label{eq:score}
 \end{equation}
-It uses full-vocabulary probabilities, with higher scores prespecified as carrier-like. Multiple latent tokenizations may serialize to the same bytes, so this is not necessarily UTF-8-string probability. No detector is trained or threshold tuned.
+Here $c$ is the public prompt. We use full-vocabulary probabilities, with higher scores chosen beforehand to indicate encrypted carriers. Different token sequences may produce identical bytes; this score follows the reconstructed token sequence. No detector is trained or threshold tuned.
 
 \section{Experimental Design}
 \label{sec:design}
-\subsection{Separate Cohorts and Paired Controls}
-S6 studies framing, S8 capacity and S9 stopping. Allocations and analysis rules were frozen before each main execution, but remain exploratory development studies, not a pooled held-out test. S6 uses four contexts, two sizes, two repetitions and eight balanced recipient keys: 16 attempts each for L/F, eight adapted-Calgacus attempts, and eight predetermined fresh receivers. A samples the full vocabulary; B samples probabilities over the admissible 16; C samples them uniformly. Each L/F setting has three controls, giving 96 controls; A uses temperature one and retains EOS and serialization changes.
+\subsection{Three Studies with Separate Questions}
+S6 tests length headers, S8 available capacity and S9 stopping decisions. Allocations and analyses were fixed beforehand. These remain separate exploratory studies, not a pooled held-out test.
 
-Before S8, four qualifications used a 1,536-token ceiling. Independent reconstruction checked every saved interval, frequency total, stable prefix and pending count. A common extension to 1,984, selected from context lengths, preserved arithmetic/sampling. Historical re-embedding checks prefix identity without creating new messages. Fresh S8 uses four development-informed contexts, two sizes and eight balanced keys: 16 total F/R attempts and 16 B controls, with eight predetermined receiver slots. A runtime forecast reduced repetitions symmetrically before release. Controls match delivered lengths; failed sources use predeclared fallbacks of 1,984 for R and fixed F lengths.
+S6 uses four prompts, two sizes, two repetitions and eight balanced recipient keys: 16 attempts per L/F method, eight adapted-Calgacus attempts and eight predetermined fresh receivers. Three unencrypted controls accompany each L/F setting, giving 96 controls. A samples the full vocabulary at temperature one, retaining end-of-sequence tokens and text-conversion changes. B samples the permitted 16 tokens by model probability; C chooses uniformly among them.
 
-S9 freezes six new short contexts sharing a note template, without capacity screening. Each has an independent key, synthetic 32-byte payload and one R/B-fixed/B-stop group. Two receivers are predetermined; two historical-prefix observer jobs remain outside prospective counts. B-fixed/B-stop share a seed and temperature-one unrounded probabilities over the same support. The observer never receives the reproducibility seed; HPKE uses fresh library/OS randomness.
+Four preliminary arithmetic attempts used a 1,536-token limit. Independent reconstruction checked every interval, frequency total, stable prefix and pending count. Available context space allowed an increase to 1,984 without changing coding or sampling. Re-encoding historical packets checks earlier sequences remain unchanged; these are not new messages. Fresh S8 uses four development-informed prompts, two sizes and eight balanced keys: 16 total F/R attempts, 16 B controls and eight predetermined receiver slots. A runtime forecast reduced repetitions equally before execution. Controls match delivered lengths; failed sends use preset lengths of 1,984 for R and the fixed F lengths.
 
-B-fixed emits the delivered R length, or 1,984 after failure. B-stop ends when its public arithmetic decoder reaches 800 stable bits, without conditioning on filler, replay, KEM or authentication. Failure to complete by 1,984 aborts internally. Partial text is retained, not delivered traffic. These generators are diagnostic distributions, not human correspondence or a uniquely correct null.
+S9 fixes six new short prompts with a shared note template, without first testing their capacity. Each receives an independent key, synthetic 32-byte payload and one R/B-fixed/B-stop group. Two receivers are predetermined; two historical-prefix checks remain outside prospective counts. Paired B controls share a sampling seed and unrounded temperature-one probabilities over the same 16 tokens. Observers never receive the seed; HPKE uses fresh library and operating-system randomness.
 
-\subsection{Runtime, Validation and Denominators}
-Inference uses a frozen Meta-Llama-3-8B-Instruct Q4\_K\_M artifact via llama-cpp-python 0.3.23 on an NVIDIA RTX 5000 Ada. Float32 logits, half-precision caches, single-token batches, full cache clearing and disabled flash attention define the numerical profile. Model/tokenizer/native-library hashes identify binaries, but the native wheel's exact source build is unavailable. Charged jobs include startup, loading, inference, reached reception/scoring and shutdown, including failures. There is no cloud inference, training or model search.
+B-fixed generates the delivered R length, or 1,984 after failure. B-stop ends at 800 stable bits, without requiring filler, replay, KEM or authentication checks to pass. It aborts if incomplete at 1,984. Partial text stays internal. Controls isolate mechanisms rather than represent human correspondence or a unique reference distribution.
 
-Validation uses HPKE known-answer values, focused arithmetic tests including exact-rational examples and malformed packets, and independent half-open-interval historical reconstruction. Exact recovery includes all encrypted attempts. For payload bytes $n_i$ and carrier tokens $t_i$, useful rate is $8n_i/t_i$ on success; its all-attempt mean assigns zero to failures. This differs from aggregate recovered bits/total tokens. Bytes/second includes failed encrypted jobs but excludes separate controls/replays.
+\subsection{Implementation and Fair Comparisons}
+We use frozen Meta-Llama-3-8B-Instruct Q4\_K\_M via llama-cpp-python 0.3.23 on an NVIDIA RTX 5000 Ada. Settings include float32 logits, half-precision caches, single-token batches, full cache clearing and disabled flash attention. Hashes identify the model, tokenizer and native library; the native wheel's exact source build is unavailable. Job time includes startup, loading, generation, any reception and scoring, shutdown and failures. No cloud inference, training or model search is used.
 
-Recognition conditions on delivered, scorable matched messages; aborts receive no wire verdict. B-fixed additionally conditions on length assignment, while B-stop pairs have unequal lengths. Replays, controls and nested checkpoints are dependent. Saved intervals use 2,000 context/key-group bootstrap draws preserving pairing; unsupported draws are undefined. With four or six selected contexts, intervals are descriptive and may collapse. S9 requires four delivered pairs for AUC; three receive raw scores only.
+Validation uses published HPKE known-answer values, arithmetic tests with exact-rational examples and malformed packets, and independent half-open-interval reconstruction. Recovery counts every encrypted attempt. For payload bytes $n_i$ and carrier tokens $t_i$, useful rate is $8n_i/t_i$ on success and zero on failure. Its mean differs from total recovered bits divided by total tokens. Bytes per second includes failed encrypted jobs but excludes separate controls and replays.
+
+Recognition compares delivered, scorable messages with controls; aborts receive no verdict. B-fixed comparisons also depend on assigned length; B-stop pairs can differ in length. Replays, paired controls and repeated checkpoints are dependent. Uncertainty intervals use 2,000 paired bootstrap draws of context/key groups; draws without enough delivered messages are undefined. With four or six selected prompts, these descriptive intervals may collapse. S9 requires four delivered pairs for AUC; three receive raw scores only.
 
 \section{Results}
 \label{sec:results}
-\subsection{Text Recovery and Capacity}
-Table~\ref{tab:recovery} retains every attempt. S6 L/F each recover 16/16, including all eight fresh receivers. Adapted Calgacus recovers 2/4 at each size; its failures first diverge at detokenization/retokenization before Base64 or authentication rejection. This is an adapter text-boundary failure, not a universal Calgacus failure. Four A controls also change tokenization and remain in applicable comparisons. The six-zero prediction matches all 16 L and no F messages; removing it does not establish concealment. Calgacus successes are more compact, and its failure-inclusive useful bits/token slightly exceed F; inclusive bytes/second favor F.
+\subsection{Recovering Messages and Understanding Capacity}
+L and F each recover all 16 S6 messages; eight separate receiver runs also succeed. F recovers all eight S8 messages; arithmetic method R recovers four of six in S9 (Table~\ref{tab:recovery}). Receivers use the transmitted text, shared settings and their private key.
+
+Adapted Calgacus recovers two of four messages at each size. Its failures begin when converting tokens to text and back changes the sequence. Four A controls also change tokenization and remain in the comparisons. Removing L's length header removes its predictable opening: the six-zero prediction matches all 16 L messages and no F messages. Calgacus's successful texts are shorter, and its useful bits per token remain slightly higher than F after counting failures; F delivers more bytes per second.
 
 \begin{table}[!t]
-\caption{Recovery includes all encrypted attempts; replays are exact/attempted independent receiver jobs. Tokens describe successes. $U_s$: mean useful payload bits/token among successes; $U_a$: failures assigned zero. Seconds average complete encrypted jobs, including startup and reached reception/scoring. Calgacus is the audited adaptation.}
+\caption{Bytes gives the original payload size. Recovery counts every encrypted send. Replays are successful/attempted checks by independent receiver processes. Token counts describe successful messages. $U_s$ averages useful bits per token over successes; $U_a$ gives failures zero. Seconds include startup and any reception and scoring. Calgacus is our tested adaptation.}
 \label{tab:recovery}
 \centering\small
 \setlength{\tabcolsep}{2pt}
@@ -128,23 +136,23 @@ S9 & R & 32 & 4/6 & 2/2 & 752--905 & 0.307 & 0.205 & 141.6 & 0.151 \\
 \end{tabular}
 \end{table}
 
-S8 R succeeds only at 32 bytes, with lengths 563/1,783. Its aggregate delivered rate, 0.218 bits/token, differs from the means in Table~\ref{tab:recovery}; 800 envelope bits contain only 256 useful bits. S9 successes use 862, 752, 905 and 832 tokens; failures exhaust 1,984 with 419/395 stable bits. Both independent receivers succeed.
+S8 arithmetic succeeds twice at 32 bytes and never at 128 bytes. Across its two delivered texts, the aggregate rate is 0.218 useful bits/token; the 800-bit encrypted packet carries 256 useful bits. S9 successes use 862, 752, 905 and 832 tokens. Its failures reach 1,984 tokens with only 419 and 395 recovered bits. Both independent receivers succeed.
 
-Independent reconstruction agrees with all 5,708 historical steps. At the old ceiling, failed synthetic 196-byte, encrypted 32-byte and encrypted 128-byte packets have 1,229/1,568, 705/800 and 1,408/1,568 stable bits, with pending counts 0, 0 and 2. Interval-partition rounding changes accumulated information by less than 0.000025 bits, insufficient to explain missing bits; this excludes probability-to-frequency rounding. In the smaller encrypted trajectory, positions 769--1,024 release no stable bits, with only 0.115 realized information bits and mean entropy 0.00512 bits/token. The longest no-release run is 564 tokens. This supports low information accumulation, not a broken inverse; differing contexts/packets prevent attribution specifically to HPKE structure.
+An independent calculation matches all 5,708 historical steps. At the original limit, the failed synthetic 196-byte, encrypted 32-byte and encrypted 128-byte cases recover 1,229 of 1,568, 705 of 800, and 1,408 of 1,568 bits. Only 0, 0 and 2 bits, respectively, are delayed by the coder's underflow rule. Interval rounding contributes less than 0.000025 bits of discrepancy; this excludes rounding probabilities into frequencies. In the smaller encrypted case, tokens 769--1,024 recover no new bits, carrying just 0.115 information bits with mean entropy 0.00512 bits/token. The longest stall lasts 564 tokens. The text grows while conveying little new information. Different contexts and packets prevent attributing this specifically to HPKE.
 
 \begin{figure}[!t]
 \centering\includegraphics[width=\textwidth]{figures/figure2_capacity.pdf}
-\caption{Stable decoded bits versus packet targets (dotted): 800 in (a,b), 1,568 in (c). Panel (a) repeats a historical packet, preserving its 1,536-token prefix; (b,c) show all fresh S8 arithmetic attempts. Circles denote recovery, crosses exhaustion. Checkpoints are nested, not independent samples.}
+\caption{How many packet bits can be read as the text grows. Dotted targets are 800 bits in (a,b) and 1,568 in (c). Panel (a) extends an earlier packet without changing its first 1,536 tokens; (b,c) include every fresh S8 arithmetic attempt. Circles mark recovery and crosses mark the length limit. Points along a curve belong to one attempt.}
 \label{fig:capacity}
 \end{figure}
 
-The extension preserves all four historical token, candidate, frequency and interval prefixes. The old smaller encrypted packet completes at 1,942 and independently recovers under its original binding; both historical 196-byte packets remain incomplete. These diagnostics do not replace original failures. Fresh S8 R32 completes 0/4 by 512, 1/4 by 1,024 and 1,536, and 2/4 by 1,984 (Fig.~\ref{fig:capacity}); R128 completes none. F finishes before 512. Every sampled step found 16 candidates: exhaustion concerns packet capacity, not candidate availability.
+A larger limit lets the earlier small encrypted packet finish at 1,942 tokens and recover independently with its original settings. All four historical paths retain their earlier tokens, candidates, frequencies and intervals; both 196-byte packets remain incomplete. Fresh S8 small packets finish in zero of four cases by 512 tokens, one by 1,024 and 1,536, and two by 1,984 (Fig.~\ref{fig:capacity}). All four larger packets still fail. F finishes before 512. Every step finds 16 valid candidates, locating the bottleneck in information carried rather than available token choices.
 
-\subsection{Stopping and Packet Conformance}
-Every S9 B-fixed delivers but misses 800 bits. B-stop delivers 3/6 at 1,186, 1,052 and 1,044 tokens; others exhaust 1,984 internally. Paired controls agree over their common tokens, candidates, frequencies and arithmetic states. Completion plus exact boundary accepts 0/6 B-fixed and all three delivered B-stop texts, as expected by construction. Complete format accepts none, while all four delivered R carriers pass (Table~\ref{tab:predicates}, Fig.~\ref{fig:stopping}). Matching stopping removes one rejection mechanism without weakening full-format recognition in this sample.
+\subsection{Separating the Stopping Rule from the Format Check}
+Matching when texts stop reveals a separate requirement. All six B-fixed controls deliver text, but none recovers 800 bits. B-stop completes three of six attempts at 1,186, 1,052 and 1,044 tokens; the others reach the 1,984-token limit. Paired controls follow identical tokens and arithmetic states over their shared prefix. All three delivered B-stop texts end correctly, yet fail canonical replay: rebuilding their candidate packet chooses different tokens. All four delivered R messages pass (Table~\ref{tab:predicates}, Fig.~\ref{fig:stopping}).
 
 \begin{table}[!t]
-\caption{S9 predicates: pass/fail/unavailable among scorable delivered texts. Aborts receive no wire verdict. Full format excludes authentication.}
+\caption{S9 check results: passed/failed/unavailable among delivered texts. An aborted attempt produces no delivered text to classify. Full format excludes authentication and the separate KEM check.}
 \label{tab:predicates}
 \centering\small
 \begin{tabular}{lrrr}
@@ -171,40 +179,40 @@ Full format & 4/0/0 & 0/6/0 & 0/3/0\\
 
 \begin{figure}[!t]
 \centering\includegraphics[width=\textwidth]{figures/figure3_stopping.pdf}
-\caption{Six prospective S9 groups. Paired controls share their sampling trajectory. Squares denote delivered fixed controls, circles completed stopped controls, crosses internal aborts. All three completed controls fail canonical replay; aborted outputs receive no wire verdict.}
+\caption{Six S9 groups compare the same control-generation path under two stopping rules. Squares mark delivered fixed-length controls, circles completed stopped controls, and crosses aborted attempts. The three completed controls end at the right point but fail the replay check. Aborted text is not classified as delivered traffic.}
 \label{fig:stopping}
 \end{figure}
 
-Completed controls release 803, 801 and 814 bits. Filler passes only the middle case, KEM only the first; replay rejects all three at positions 1,182, 1,052 and 1,020. These overlapping checks are not independent classifiers; KEM adds no observed rejection after replay. For example, the stone-bench control releases one valid excess filler bit yet replay selects a different symbol at its final position, 1,052. No authentication test is run on controls.
+The completed controls release 803, 801 and 814 bits. Only the middle case passes the filler check; only the first passes KEM. Replay rejects all three at positions 1,182, 1,052 and 1,020, so KEM adds no further rejection. The stone-bench example illustrates the distinction: its one excess bit matches the filler, but replay changes the final token, 1,052. Controls receive no authentication test.
 
-Among eight historical S8 R-associated controls, six are incomplete and two complete before their original ends. Actual-text observer jobs verify literal prefixes at 1,752 and 938 tokens. The former fails filler/replay; the latter passes full format and KEM. This selected format false positive is neither a fresh encryption nor a prospective control. Original messages remain trailing-token rejections. Thus zero prospective positives cannot guarantee recognition.
+Earlier S8 controls also show the limits of recognition. Six of eight remain incomplete; two finish before their original endings. Checking their actual-text prefixes at 1,752 and 938 tokens finds that the first fails filler and replay, while the second passes full format and KEM. This historical format false positive lies outside the prospective study. The original longer texts fail because they continue past completion.
 
-\subsection{Recognition and Computational Cost}
-In S6, F format accepts all 16 B and 16 C controls but no A. KEM accepts all B and 9/16 C. Against C, format plus KEM has descriptive AUC 0.719 [0.594, 0.844] on 16 delivered matched pairs. Prespecified body surprisal excludes the first 64 F/control tokens (encapsulation): AUC is 1.0 against A/B and 0.410 [0.179, 0.609] against C. The below-chance orientation remains; it does not establish concealment. This positional body analysis is not applied to arithmetic.
+\subsection{Recognition Depends on the Comparison Text}
+AUC summarizes score separation: 0.5 means no overall ranking advantage and 1.0 complete separation in the observed sample. In S6, F's format accepts all 16 B and 16 C controls, but no A. KEM accepts all B and nine C controls. Format plus KEM gives AUC 0.719 [0.594, 0.844] against C on 16 matched pairs. Body surprisal excludes the first 64 tokens from both F and controls, matching the encapsulation length in F. It gives 1.0 against A and B but 0.410 [0.179, 0.609] against C. This below-chance result retains the chosen score direction and does not establish concealment. This body-only analysis applies to rank mapping.
 
 \begin{figure}[!t]
 \centering\includegraphics[width=\textwidth]{figures/figure4_scores.pdf}
-\caption{Complete-message surprisal by separate cohort. (a) S6: 16 texts per group. (b,c) Delivered R/B-fixed pairs: AUC 0.5 on two S8 pairs and 1.0 on four S9 pairs, with higher score fixed as carrier-like. (d) Three delivered R/B-stop pairs with unequal lengths; no AUC. Lines connect context pairs, not independent samples.}
+\caption{How surprising each complete text is to the model, keeping studies separate. (a) S6 has 16 texts per group. (b,c) R and B-fixed give AUC 0.5 on two delivered S8 pairs and 1.0 on four S9 pairs; higher scores are treated as more carrier-like. (d) Only three R/B-stop pairs deliver, with unequal lengths, so no AUC is reported. Lines join texts from the same context.}
 \label{fig:scores}
 \end{figure}
 
-Complete-message scores remain separate (Fig.~\ref{fig:scores}). S8 F has AUC 1.0 on eight matched B pairs; R has 0.5 [0, 1] on two delivered 32-byte pairs, with opposite orderings. All eight R controls remain in outcome counts. S9 R/B-fixed has AUC 1.0 [1, 1] on four pairs; the collapsed interval does not establish population detection. Token-count AUC is mechanically 0.5 under matching; byte-count AUC is 0.625. Contrary cohorts are not pooled.
+For complete texts, S8 F gives AUC 1.0 on eight B pairs; R gives 0.5 [0, 1] on two delivered 32-byte pairs with opposite orderings. All eight R controls remain in outcome counts. S9 R/B-fixed gives 1.0 [1, 1] on four pairs. These few scores cannot establish population performance. Matching lengths makes token-count AUC 0.5; byte-count AUC is 0.625. The studies remain separate.
 
-Three delivered R/B-stop pairs have R scores 1.1131, 0.9052, 0.9943 versus 0.7027, 0.7730, 0.7962 bits/token. R is also shorter in each pair; no length-independent effect, AUC or operational false-positive rate is estimated. Unrounded sampling and integer tables differ: maximum measured S9 per-step total variation is 0.00023834. Small local differences do not imply equal complete-message distributions.
+The three delivered R/B-stop pairs score 1.1131, 0.9052 and 0.9943 for R, versus 0.7027, 0.7730 and 0.7962 bits/token for controls. R is also shorter in each pair, so length and score effects remain entangled. No AUC or operational false-positive rate is estimated. The largest measured S9 probability mismatch between sampling and arithmetic tables is 0.00023834 per step, measured by total variation. Close single-step probabilities do not guarantee matching whole texts.
 
-S8 successful R jobs cost 86.4/356.7 seconds, including public scoring of 24.2/115.4; failed large-payload jobs average 151.0 without reception/scoring. S9 R/B-fixed/B-stop mean jobs cost 141.6/157.4/137.9 seconds, versus 39.7/71.5/56.6 for delivered public scoring. B-stop's lower job mean includes half aborting before scoring. Replay reuses tables whose reconstruction requires a full model pass.
+S8 successful R jobs take 86.4 and 356.7 seconds, including 24.2 and 115.4 for public scoring; failed large packets average 151.0 without reception or scoring. S9 mean times are 141.6 seconds for R, 157.4 for B-fixed and 137.9 for B-stop; delivered scoring averages 39.7, 71.5 and 56.6. B-stop's lower overall mean includes three capacity failures before scoring. Replay reuses tables, but obtaining them requires a full model pass.
 
 \section{Discussion and Limitations}
 \label{sec:discussion}
-Capacity, actual-text recovery and public recognition require separate evaluation. S8 controls could not isolate midpoint consistency because they were incomplete or had trailing tokens. S9 matches completion without conditioning on conformance, exposing replay rejection; the historical accepted prefix shows this is not inevitable. S6 further prevents universal public-inversion claims: representation helps against one generator and adds nothing against another, while scores overlap or reverse.
+The experiments locate three problems: insufficient message capacity, changes at the text boundary, and recognizable output patterns. Matching stopping in S9 removes one reason to reject controls, exposing the replay check. The accepted historical prefix shows why a format match alone cannot prove encryption.
 
-Evidence comes from one quantized model/backend and selected short contexts. S9's template confounds context, key and payload. Delivery selects recognition samples; two fresh R messages in S8 and four in S9 cannot support population frequencies. Controls, tokens and replays do not enlarge those counts. Different support or termination conventions may behave differently; large-payload failures are bounded negatives, not impossibility. No validated keyed comparator is evaluated under its actual secret assumptions.
+These findings describe one quantized model and selected short contexts. S9 varies context, key and payload together. Recognition includes only successfully delivered messages: two fresh R messages in S8 and four in S9. More tokens, controls or repeated receivers do not increase those counts. Other token supports and ending rules may behave differently. The larger-packet failures establish a limit of this setup, and no keyed comparator is tested under its required secret assumptions.
 
-Confidentiality relies on HPKE, not recognition scores. There is no chosen-covertext theorem, length hiding, recipient anonymity, post-compromise protection or demonstrated robustness to edits/paraphrase/normalization. Authentication gates payload delivery without identifying senders; application replay protection is separate. Established ingredients and retained evidence support a mechanism decomposition, not generally superior transport.
+HPKE protects content; a recognition score does not. The study establishes no chosen-covertext guarantee, length hiding, recipient anonymity, post-compromise protection or resistance to editing, paraphrasing or normalization. Authentication checks delivery without identifying the sender. Application replay protection remains separate. The contribution explains how these established components behave together.
 
 \section{Conclusion}
 \label{sec:conclusion}
-Independent reconstruction attributes arithmetic exhaustion to low-information trajectories. Extending the ceiling preserves prefixes, yet all four fresh larger packets fail. Matched stopping removes boundary rejection but retains replay rejection on three delivered controls; a historical accepted prefix rules out universal detection. Actual-text evaluation must distinguish delivery, stopping and conformance with explicit abort conditioning.
+L and F recover every S6 payload, and F recovers every S8 payload. Reconstructing arithmetic steps identifies slow information accumulation; a longer limit recovers an earlier small packet, while all four fresh larger packets fail. Paired controls separate stopping from replay. A historical false positive clarifies why recovery, capacity and recognition need separate evaluation.
 
 \section*{AI-Use Disclosure}
 Codex from OpenAI was used to prepare the program to test and run the experiments. The collected results were examine by the author(s). Codex was used to edit the manuscript draft.
