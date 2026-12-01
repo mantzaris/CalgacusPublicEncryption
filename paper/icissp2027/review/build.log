@@ -1,39 +1,11 @@
 Rc files read:
   /etc/LatexMk
 Latexmk: This is Latexmk, John Collins, 31 Jan. 2024. Version 4.83.
-Latexmk: applying rule 'bibtex build/main'...
-Rule 'bibtex build/main':  Reasons for rerun
-Changed files or newly in use/created:
-  ./references.bib
-Category 'changed_user':
-  ./references.bib
-
-------------
-Run number 1 of rule 'bibtex build/main'
-------------
-====== ENV{BIBINPUTS} changed to '/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027:build:/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027/build:'
-Latexmk: Change directory to 'build/'.
-To assist finding of files in document directory, I set
-  BIBINPUTS='/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027:build:/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027/build:'
-  BSTINPUTS='/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027:'.
-------------
-Running 'bibtex  "main.aux"'
-------------
-This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
-The top-level auxiliary file: main.aux
-The style file: apalike.bst
-Database file #1: references.bib
-Latexmk: Change directory back to '/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027'
 Latexmk: applying rule 'pdflatex'...
 Rule 'pdflatex':  Reasons for rerun
 Changed files or newly in use/created:
-  build/main.bbl
-  figures/figure2_capacity.pdf
-  figures/figure4_scores.pdf
   main.tex
 Category 'changed_user':
-  figures/figure2_capacity.pdf
-  figures/figure4_scores.pdf
   main.tex
 
 ------------
@@ -124,29 +96,27 @@ Conference Style for SCITEPRESS for LaTeX 2e -- version of May 2023
 (build/main.out) (build/main.out)
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
 
+
+Underfull \hbox (badness 1072) in paragraph at lines 34--35
+\T1/ptm/m/n/10 Encryption can hide what a mes-sage says while
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
+dist/fonts/enc/dvips/base/8r.enc}]
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlptmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxpsycm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
-Underfull \hbox (badness 1072) in paragraph at lines 34--35
-\T1/ptm/m/n/10 Encryption can hide what a mes-sage says while
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
-dist/fonts/enc/dvips/base/8r.enc}]
-Underfull \hbox (badness 3942) in paragraph at lines 51--52
-[]\T1/ptm/m/n/10 HPKE sup-plies en-cryp-tion, not con-ceal-ment
+Underfull \hbox (badness 2253) in paragraph at lines 59--60
+[]\T1/ptm/m/n/10 Ziegler et al. re-verse arith-metic cod-ing to
+
+Underfull \hbox (badness 1178) in paragraph at lines 61--62
+\T1/ptm/m/n/10 pseu-do-ran-dom masks gen-er-ated from se-cret state
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 77--78
-\T1/ptm/m/n/10 The im-ple-men-ta-tion uses pyh-pke 0.6.5 and
+Underfull \hbox (badness 3713) in paragraph at lines 90--91
+\T1/ptm/m/n/10 We use pyh-pke 0.6.5 and cryp-tog-ra-phy 46.0.7
 
-Underfull \hbox (badness 3229) in paragraph at lines 77--78
-\T1/ptm/m/n/10 cryp-tog-ra-phy 46.0.7. The suite is Base-mode
-
-Underfull \hbox (badness 10000) in paragraph at lines 77--78
-\T1/ptm/m/n/10 DHKEM(X25519, HKDF-SHA256), HKDF-
-
-Underfull \hbox (badness 1270) in paragraph at lines 79--80
-\T1/ptm/m/n/10 Domain-separated HPKE in-for-ma-tion binds those
+Underfull \hbox (badness 1448) in paragraph at lines 92--93
+\T1/ptm/m/n/10 JSON with sorted keys, com-pact sep-a-ra-tors and
 (./generated/table_profiles.tex
 Underfull \hbox (badness 2050) in paragraph at lines 10--10
 []|\T1/ptm/m/n/9 Four-byte outer en-ve-lope
@@ -163,37 +133,38 @@ Underfull \hbox (badness 10000) in paragraph at lines 12--13
 Underfull \hbox (badness 4205) in paragraph at lines 12--13
 \T1/ptm/m/n/9 point/replay; 1536 then 1984
 )
-Underfull \hbox (badness 2689) in paragraph at lines 96--97
+Underfull \hbox (badness 2689) in paragraph at lines 113--114
 []\T1/ptm/m/n/10 Length-inferred rank map-ping, F, omits that
 [3] [4 <./figures/figure1_protocol.pdf>]
-
-LaTeX Warning: Reference `eq:score' on page 5 undefined on input line 116.
-
+Underfull \hbox (badness 1577) in paragraph at lines 137--139
+\T1/ptm/m/n/10 where $\OML/ptmcm/m/it/10 c$ \T1/ptm/m/n/10 is the pub-lic con-t
+ext and $\OML/ptmcm/m/it/10 P$ \T1/ptm/m/n/10 uses full-
 [5]
-Underfull \hbox (badness 1297) in paragraph at lines 137--138
-\T1/ptm/m/n/10 All in-fer-ence uses one frozen Meta-Llama-3-8B-
+Underfull \hbox (badness 7238) in paragraph at lines 167--168
+\T1/ptm/m/n/10 Inference uses frozen Meta-Llama-3-8B-Instruct
+
+Underfull \hbox (badness 2134) in paragraph at lines 167--168
+\T1/ptm/m/n/10 Q4_K_M through llama-cpp-python 0.3.23, with
+
+Underfull \hbox (badness 2088) in paragraph at lines 167--168
+\T1/ptm/m/n/10 token batches, full cache clear-ing, de-ter-min-is-tic
+
+Underfull \hbox (badness 1584) in paragraph at lines 169--170
+\T1/ptm/m/n/10 mem-ory un-der driver 590.48.01, CUDA run-time
+
+Underfull \hbox (badness 1394) in paragraph at lines 171--172
+[]\T1/ptm/m/n/10 Validation com-bines pub-lished HPKE known-
+
+Underfull \hbox (badness 2846) in paragraph at lines 171--172
+\T1/ptm/m/n/10 answer vec-tors, arith-metic tests cov-er-ing exact-
+
+Underfull \hbox (badness 3343) in paragraph at lines 181--182
+[]\T1/ptm/m/n/10 Uncertainty es-ti-mates use 2,000 context/key-
 (./generated/table_recovery.tex) [6]
-Underfull \hbox (badness 3417) in paragraph at lines 164--165
-\T1/ptm/m/n/10 recorded en-cod-ing steps. At the old ceil-ing,
-
-Underfull \hbox (badness 2142) in paragraph at lines 164--165
-\T1/ptm/m/n/10 the failed syn-thetic 196-byte, en-crypted 32-byte
-
-Underfull \hbox (badness 1062) in paragraph at lines 166--167
-\T1/ptm/m/n/10 integer-table en-tropy is 0.00512 bits/token. The
-[7]
-Underfull \hbox (badness 1072) in paragraph at lines 179--180
-\T1/ptm/m/n/10 serves its ex-act char-ac-ters, in-clud-ing the lead-ing
-(./generated/table_predicates.tex) [8 <./figures/figure2_capacity.pdf>]
-[9]
-Underfull \hbox (badness 1087) in paragraph at lines 226--227
-[]\T1/ptm/m/n/10 In S9, higher-is-R complete-message sur-prisal
-[10 <./figures/figure3_stopping.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 243--244
-[]\T1/ptm/m/n/10 The ex-per-i-ments use one quan-tized
-[11 <./figures/figure4_scores.pdf>]
-Underfull \hbox (badness 1297) in paragraph at lines 253--254
-\T1/ptm/m/n/10 cov-ery, arith-metic ca-pac-ity aborts and generator-
+Underfull \hbox (badness 1472) in paragraph at lines 210--211
+[]\T1/ptm/m/n/10 The en-crypted 32-byte pay-load il-lus-trates the
+[7] (./generated/table_predicates.tex) [8 <./figures/figure2_capacity.pdf>]
+[9 <./figures/figure3_stopping.pdf>] [10] [11 <./figures/figure4_scores.pdf>]
 (build/main.bbl
 Underfull \hbox (badness 1490) in paragraph at lines 24--28
 \T1/ptm/m/n/10 hide text in other text of the same length.
@@ -212,9 +183,6 @@ Underfull \hbox (badness 1342) in paragraph at lines 43--49
 \T1/ptm/m/n/10 pages 7076--7098. As-so-ci-a-tion for Com-pu-ta-
 ) [12] (build/main.aux)
 
-LaTeX Warning: There were undefined references.
-
-
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  )
@@ -226,7 +194,7 @@ e1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on build/main.pdf (12 pages, 221095 bytes).
+Output written on build/main.pdf (12 pages, 217833 bytes).
 Transcript written on build/main.log.
 Latexmk: Getting log file 'build/main.log'
 Latexmk: Examining 'build/main.fls'
@@ -242,7 +210,7 @@ Changed files or newly in use/created:
   build/main.aux
 
 ------------
-Run number 2 of rule 'bibtex build/main'
+Run number 1 of rule 'bibtex build/main'
 ------------
 ====== ENV{BIBINPUTS} changed to '/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027:build:/home/meow/Documents/repos/CalgacusPublicEncryption/paper/icissp2027/build:'
 Latexmk: Change directory to 'build/'.
@@ -350,29 +318,27 @@ Conference Style for SCITEPRESS for LaTeX 2e -- version of May 2023
 (build/main.out) (build/main.out)
 Underfull \hbox (badness 10000) in paragraph at lines 30--30
 
+
+Underfull \hbox (badness 1072) in paragraph at lines 34--35
+\T1/ptm/m/n/10 Encryption can hide what a mes-sage says while
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
+dist/fonts/enc/dvips/base/8r.enc}]
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ot1ptmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omlptmcm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/psnfss/omxpsycm.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
-Underfull \hbox (badness 1072) in paragraph at lines 34--35
-\T1/ptm/m/n/10 Encryption can hide what a mes-sage says while
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-
-dist/fonts/enc/dvips/base/8r.enc}]
-Underfull \hbox (badness 3942) in paragraph at lines 51--52
-[]\T1/ptm/m/n/10 HPKE sup-plies en-cryp-tion, not con-ceal-ment
+Underfull \hbox (badness 2253) in paragraph at lines 59--60
+[]\T1/ptm/m/n/10 Ziegler et al. re-verse arith-metic cod-ing to
+
+Underfull \hbox (badness 1178) in paragraph at lines 61--62
+\T1/ptm/m/n/10 pseu-do-ran-dom masks gen-er-ated from se-cret state
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 77--78
-\T1/ptm/m/n/10 The im-ple-men-ta-tion uses pyh-pke 0.6.5 and
+Underfull \hbox (badness 3713) in paragraph at lines 90--91
+\T1/ptm/m/n/10 We use pyh-pke 0.6.5 and cryp-tog-ra-phy 46.0.7
 
-Underfull \hbox (badness 3229) in paragraph at lines 77--78
-\T1/ptm/m/n/10 cryp-tog-ra-phy 46.0.7. The suite is Base-mode
-
-Underfull \hbox (badness 10000) in paragraph at lines 77--78
-\T1/ptm/m/n/10 DHKEM(X25519, HKDF-SHA256), HKDF-
-
-Underfull \hbox (badness 1270) in paragraph at lines 79--80
-\T1/ptm/m/n/10 Domain-separated HPKE in-for-ma-tion binds those
+Underfull \hbox (badness 1448) in paragraph at lines 92--93
+\T1/ptm/m/n/10 JSON with sorted keys, com-pact sep-a-ra-tors and
 (./generated/table_profiles.tex
 Underfull \hbox (badness 2050) in paragraph at lines 10--10
 []|\T1/ptm/m/n/9 Four-byte outer en-ve-lope
@@ -389,33 +355,38 @@ Underfull \hbox (badness 10000) in paragraph at lines 12--13
 Underfull \hbox (badness 4205) in paragraph at lines 12--13
 \T1/ptm/m/n/9 point/replay; 1536 then 1984
 )
-Underfull \hbox (badness 2689) in paragraph at lines 96--97
+Underfull \hbox (badness 2689) in paragraph at lines 113--114
 []\T1/ptm/m/n/10 Length-inferred rank map-ping, F, omits that
-[3] [4 <./figures/figure1_protocol.pdf>] [5]
-Underfull \hbox (badness 1297) in paragraph at lines 137--138
-\T1/ptm/m/n/10 All in-fer-ence uses one frozen Meta-Llama-3-8B-
+[3] [4 <./figures/figure1_protocol.pdf>]
+Underfull \hbox (badness 1577) in paragraph at lines 137--139
+\T1/ptm/m/n/10 where $\OML/ptmcm/m/it/10 c$ \T1/ptm/m/n/10 is the pub-lic con-t
+ext and $\OML/ptmcm/m/it/10 P$ \T1/ptm/m/n/10 uses full-
+[5]
+Underfull \hbox (badness 7238) in paragraph at lines 167--168
+\T1/ptm/m/n/10 Inference uses frozen Meta-Llama-3-8B-Instruct
+
+Underfull \hbox (badness 2134) in paragraph at lines 167--168
+\T1/ptm/m/n/10 Q4_K_M through llama-cpp-python 0.3.23, with
+
+Underfull \hbox (badness 2088) in paragraph at lines 167--168
+\T1/ptm/m/n/10 token batches, full cache clear-ing, de-ter-min-is-tic
+
+Underfull \hbox (badness 1584) in paragraph at lines 169--170
+\T1/ptm/m/n/10 mem-ory un-der driver 590.48.01, CUDA run-time
+
+Underfull \hbox (badness 1394) in paragraph at lines 171--172
+[]\T1/ptm/m/n/10 Validation com-bines pub-lished HPKE known-
+
+Underfull \hbox (badness 2846) in paragraph at lines 171--172
+\T1/ptm/m/n/10 answer vec-tors, arith-metic tests cov-er-ing exact-
+
+Underfull \hbox (badness 3343) in paragraph at lines 181--182
+[]\T1/ptm/m/n/10 Uncertainty es-ti-mates use 2,000 context/key-
 (./generated/table_recovery.tex) [6]
-Underfull \hbox (badness 3417) in paragraph at lines 164--165
-\T1/ptm/m/n/10 recorded en-cod-ing steps. At the old ceil-ing,
-
-Underfull \hbox (badness 2142) in paragraph at lines 164--165
-\T1/ptm/m/n/10 the failed syn-thetic 196-byte, en-crypted 32-byte
-
-Underfull \hbox (badness 1062) in paragraph at lines 166--167
-\T1/ptm/m/n/10 integer-table en-tropy is 0.00512 bits/token. The
-[7]
-Underfull \hbox (badness 1072) in paragraph at lines 179--180
-\T1/ptm/m/n/10 serves its ex-act char-ac-ters, in-clud-ing the lead-ing
-(./generated/table_predicates.tex) [8 <./figures/figure2_capacity.pdf>]
-[9]
-Underfull \hbox (badness 1087) in paragraph at lines 226--227
-[]\T1/ptm/m/n/10 In S9, higher-is-R complete-message sur-prisal
-[10 <./figures/figure3_stopping.pdf>]
-Underfull \hbox (badness 10000) in paragraph at lines 243--244
-[]\T1/ptm/m/n/10 The ex-per-i-ments use one quan-tized
-[11 <./figures/figure4_scores.pdf>]
-Underfull \hbox (badness 1297) in paragraph at lines 253--254
-\T1/ptm/m/n/10 cov-ery, arith-metic ca-pac-ity aborts and generator-
+Underfull \hbox (badness 1472) in paragraph at lines 210--211
+[]\T1/ptm/m/n/10 The en-crypted 32-byte pay-load il-lus-trates the
+[7] (./generated/table_predicates.tex) [8 <./figures/figure2_capacity.pdf>]
+[9 <./figures/figure3_stopping.pdf>] [10] [11 <./figures/figure4_scores.pdf>]
 (build/main.bbl
 Underfull \hbox (badness 1490) in paragraph at lines 24--28
 \T1/ptm/m/n/10 hide text in other text of the same length.
@@ -441,7 +412,7 @@ e1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw
 pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-
 dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on build/main.pdf (12 pages, 220719 bytes).
+Output written on build/main.pdf (12 pages, 217833 bytes).
 Transcript written on build/main.log.
 Latexmk: Getting log file 'build/main.log'
 Latexmk: Examining 'build/main.fls'
